@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang=”en”>
+<head>
+  <meta charset=”UTF-8”>
+  <meta name=”viewport” content=”width=device-width, initial-scale=1.0”>
+  <title>Weather Dashboard</title>
+  <style>
+    Body {
+      Font-family: Arial, sans-serif;
+      Background: linear-gradient(to right, #6dd5ed, #2193b0);
+      Color: #fff;
+      Text-align: center;
+      Padding: 30px;
+    }
+    .container {
+      Max-width: 500px;
+      Margin: auto;
+      Background: rgba(0,0,0,0.3);
+      Padding: 20px;
+      Border-radius: 15px;
+    }
+    Input {
+      Padding: 10px;
+      Width: 70%;
+      Border: none;
+      Border-radius: 10px;
+    }
+    Button {
+      Padding: 10px 15px;
+      Border: none;
+      Border-radius: 10px;
+      Background: #ff9800;
+      Color: #fff;
+      Cursor: pointer;
+    }
+    .weather {
+      Margin-top: 20px;
+      Font-size: 18px;
+    }
+    Img {
+      Width: 100px;
+    }
+  </style>
+</head>
+<body>
+  <div class=”container”>
+    <h2>Weather Dashboard</h2>
+    <input type=”text” id=”cityInput” placeholder=”Enter city name”>
+    <button onclick=”getWeather()”>Search</button>
+    <div class=”weather” id=”weatherResult”></div>
+  </div>
+  <script>
+    Const apiKey = “YOUR_API_KEY”; 
+    async function getWeather() {
+      Const city = document.getElementById(“cityInput”).value;
+      Const result = document.getElementById(“weatherResult”);
+
+      If(city === “”) {
+        Result.innerHTML = “<p>Please enter a city name.</p>”;
+        Return;
+      }
+      Try {
+        Const response = await fetch(
+   `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`
+        );
+        Const data = await response.json()
+        If (data.cod === “404”) {
+          Result.innerHTML = “<p>City not found. Try again.</p>”;
+          Return;
+        }
+        Result.innerHTML = `
+          <h3>${data.name}, ${data.sys.country}</h3>
+          <p>🌡️ Temperature: ${data.main.temp}°C</p>
+          <p>🌥️ Condition: ${data.weather[0].description}</p>
+          <p>💧 Humidity: ${data.main.humidity}%</p>
+          <p>🌬️ Wind: ${data.wind.speed} m/s</p>
+          <img src=https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png>
+        `;
+      } catch (error) {
+        Result.innerHTML = “<p>Error fetching data. Please try again later.</p>”;
+      }
+    }
+  </script>
+</body>
+</html>
